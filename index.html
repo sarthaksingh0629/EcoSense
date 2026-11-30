@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed": "#002114", "primary-fixed-dim": "#68dba9", "secondary-container": "#5bb8fe", "surface": "#f8f9ff", "tertiary": "#825100", "primary-container": "#00855d", "primary": "#006948", "tertiary-fixed-dim": "#ffb95f", "primary-fixed": "#85f8c4", "on-secondary-fixed": "#001d31", "error": "#ba1a1a", "on-secondary-fixed-variant": "#004b73", "surface-container": "#e5eeff", "on-error": "#ffffff", "surface-bright": "#f8f9ff", "error-container": "#ffdad6", "on-secondary": "#ffffff", "on-primary": "#ffffff", "on-tertiary-fixed-variant": "#653e00", "on-background": "#0b1c30", "tertiary-container": "#a36700", "on-surface-variant": "#3d4a42", "secondary": "#006398", "background": "#f8f9ff", "inverse-primary": "#68dba9", "surface-container-low": "#eff4ff", "on-primary-fixed-variant": "#005137", "secondary-fixed": "#cce5ff", "on-primary-container": "#f5fff7", "on-secondary-container": "#00476e", "surface-container-highest": "#d3e4fe", "surface-container-high": "#dce9ff", "secondary-fixed-dim": "#93ccff", "on-tertiary": "#ffffff", "outline": "#6d7a72", "on-surface": "#0b1c30", "on-error-container": "#93000a", "outline-variant": "#bccac0", "inverse-on-surface": "#eaf1ff", "on-tertiary-fixed": "#2a1700", "surface-container-lowest": "#ffffff", "inverse-surface": "#213145", "surface-tint": "#006c4a", "on-tertiary-container": "#fffbff", "surface-dim": "#cbdbf5", "surface-variant": "#d3e4fe", "tertiary-fixed": "#ffddb8" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-sm": "0.5rem", "margin-lg": "2rem", "margin-sm": "1rem", "space-2xl": "3rem", "gutter-lg": "1.5rem", "space-xs": "0.25rem", "gutter-sm": "0.75rem", "gutter": "1.25rem", "space-md": "1rem", "space-xl": "2rem", "space-lg": "1.5rem", "margin": "1.5rem" }, "fontFamily": { "display-lg-mobile": [ "Plus Jakarta Sans" ], "headline-sm": [ "Plus Jakarta Sans" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "label-caps": [ "Inter" ], "data-metric-md": [ "JetBrains Mono" ], "headline-md": [ "Plus Jakarta Sans" ], "body-md": [ "Inter" ], "data-metric-sm": [ "JetBrains Mono" ], "headline-lg": [ "Plus Jakarta Sans" ], "body-sm": [ "Inter" ], "body-lg": [ "Inter" ], "display-lg": [ "Plus Jakarta Sans" ], "data-metric-lg": [ "JetBrains Mono" ] }, "fontSize": { "display-lg-mobile": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "700" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "fontWeight": "600" } ], "headline-lg-mobile": [ "22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "label-caps": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "data-metric-md": [ "20px", { "lineHeight": "26px", "letterSpacing": "-0.02em", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "data-metric-sm": [ "13px", { "lineHeight": "18px", "fontWeight": "500" } ], "headline-lg": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "display-lg": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "data-metric-lg": [ "32px", { "lineHeight": "38px", "letterSpacing": "-0.03em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col"><div class="h-16 px-gutter flex items-center gap-space-sm bg-surface-container-lowest"><img alt="EcoSense IoT Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZvWnTptz25HnvhpyFXHPfyvblYQ3-hNN2nuDdtTrLl51v1UZjz80OcrbaDGw6Fw3tyrvGw9UGrW71Gs_XLeI5Z1f6CK6RR-cHXCYniFdm-P2xP_kPG8D9abyAnXZ_g6G7WgoaDbCJRC3f7U7pORyJJL-9V-OGwUqZN3xRSjJVrVLNR4IOq_2r52Ifg5-yVQjxkLzF96oBJ3PCl4CQa91NxzD5R_TXy7pgLbWlMKA"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-tight">EcoSense</span><span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Telemetry v2.4</span></div></div><div class="px-gutter-sm py-space-sm"><div class="px-space-sm py-space-xs font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Operational Views</div></div><nav class="flex flex-col gap-space-xs px-gutter-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm font-semibold rounded-lg shadow-sm"><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-primary-container text-on-primary-container font-headline-sm font-semibold rounded-lg shadow-sm" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="sensor-nodes" href="#"><span class="material-symbols-outlined text-[20px]">sensors</span><span>Sensor Nodes</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="route-optimization" href="#"><span class="material-symbols-outlined text-[20px]">alt_route</span><span>Route Optimization</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="diagnostics" href="#"><span class="material-symbols-outlined text-[20px]">troubleshoot</span><span>Diagnostics</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="alert-logs" href="#"><span class="material-symbols-outlined text-[20px]">notifications_active</span><span>Alert Logs</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">tune</span><span>Settings</span></a></nav></div><div class="p-gutter-sm m-gutter-sm rounded-lg bg-surface-container-low flex flex-col gap-space-xs"><div class="flex items-center justify-between"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Mesh Health</span><span class="font-data-metric-sm text-data-metric-sm text-primary font-semibold">99.8%</span></div><div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden"><div class="bg-primary h-full w-[99.8%]"></div></div><div class="flex items-center justify-between pt-space-xs"><span class="font-body-sm text-body-sm text-on-surface-variant">Sync Frequency</span><span class="font-data-metric-sm text-data-metric-sm text-on-surface">5000ms</span></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-gutter-lg"><div class="flex items-center gap-space-md"><span class="font-headline-sm text-headline-sm text-on-surface hidden lg:inline-block">EcoSense • Smart Waste Telemetry</span><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-low"><div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div><span class="font-label-caps text-label-caps uppercase text-primary font-semibold">FIREBASE RTDB: LIVE</span><span class="font-data-metric-sm text-data-metric-sm text-on-surface-variant hidden xl:inline">(Path: /bin_01)</span></div><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container text-on-surface font-data-metric-sm text-data-metric-sm"><span class="material-symbols-outlined text-[16px] text-primary">network_ping</span><span id="header-ping">18ms</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm"><span class="material-symbols-outlined text-[18px] text-on-surface-variant">hub</span><select id="zone-select" class="bg-transparent text-on-surface font-body-sm text-body-sm focus:outline-none cursor-pointer pr-space-xs"><option>Zone 4B - Central Compactor 03</option><option>Zone 4A - North Recycling Vault</option><option>Zone 2C - Commercial Hub 12</option><option>Zone 1A - Civic Square Bins</option></select></div><div class="hidden 2xl:flex items-center gap-space-xs font-data-metric-sm text-data-metric-sm text-on-surface-variant px-space-sm py-space-xs rounded-lg bg-surface-container-low"><span class="material-symbols-outlined text-[16px]">schedule</span><span id="utc-clock">14:32:08 UTC</span></div><button aria-label="Notifications" class="relative w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-on-surface-variant text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="w-full pt-16 px-gutter-lg pb-margin-lg bg-surface"><div class="flex flex-col w-full gap-space-lg">
+<!-- Flashing Buzzer Warning Banner (visible when Buzzer ACTIVE) -->
+<div id="buzzer-banner" class="hidden w-full rounded-xl bg-error text-on-error px-space-md py-space-sm shadow-md flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm animate-pulse">
+  <div class="flex items-center gap-space-sm">
+    <span class="material-symbols-outlined text-[24px]">warning</span>
+    <div>
+      <span class="font-headline-sm text-headline-sm block">CRITICAL BIN FULL ALERT — BUZZER ACTIVE</span>
+      <span id="buzzer-banner-sub" class="font-body-sm text-body-sm opacity-90">Threshold exceeded (&gt;85%). Piezo alarm sounding on node.</span>
+    </div>
+  </div>
+  <button id="btn-banner-silence" class="px-space-md py-1.5 rounded-lg bg-surface-container-lowest text-error font-headline-sm text-body-sm font-semibold hover:bg-error-container transition-colors shrink-0">
+    Silence Buzzer
+  </button>
+</div>
+<!-- Top Node Telemetry Ribbon -->
+<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md">
+<div class="flex flex-wrap items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">delete_sweep</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span id="node-title" class="font-headline-sm text-headline-sm text-on-surface">Node #SB-0492 — North Plaza Public Bin</span>
+<span id="node-protocol" class="px-space-xs py-0.5 rounded bg-surface-container font-label-caps text-label-caps text-on-surface-variant uppercase">LoRaWAN AS923</span>
+</div>
+<span id="node-subtitle" class="font-body-sm text-body-sm text-on-surface-variant">Dual Optical + Ultrasonic HC-SR04 Arrays • Municipal Gateway GW-09B</span>
+</div>
+</div>
+<!-- Live Status Strip -->
+<div class="flex flex-wrap items-center gap-space-sm w-full xl:w-auto">
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-surface-container-low">
+<div id="online-badge-dot" class="w-2.5 h-2.5 rounded-full bg-primary animate-ping"></div>
+<span id="online-badge-text" class="font-label-caps text-label-caps uppercase text-primary font-semibold">Online • ESP32 Heartbeat OK</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px] text-primary">battery_5_bar</span>
+<span id="node-battery-pct" class="font-data-metric-sm text-data-metric-sm text-on-surface font-semibold">94%</span>
+<span id="node-battery-v" class="font-body-sm text-body-sm text-on-surface-variant">(3.92V)</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px] text-primary">wifi</span>
+<span id="node-rssi" class="font-data-metric-sm text-data-metric-sm text-on-surface font-semibold">-68 dBm</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">RSSI</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container-low">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">developer_board</span>
+<span id="node-firmware" class="font-data-metric-sm text-data-metric-sm text-on-surface">v2.4.1-rc2</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-sm py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">update</span>
+<span id="node-updated-ago" class="font-data-metric-sm text-data-metric-sm text-on-surface-variant">3s ago</span>
+</div>
+</div>
+</section>
+<!-- Main Telemetry Row: Hero Fill Visualizer + Hardware Actuator Matrix -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-stretch">
+<!-- Hero Section: Cylindrical Fill Gauge & Distance Telemetry (5 cols on xl) -->
+<div class="xl:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between relative overflow-hidden">
+<!-- Top Gauge Header -->
+<div class="flex items-center justify-between z-10">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Real-Time Depth Profile</span>
+<span id="fill-state-badge" class="inline-flex px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-label-caps uppercase font-semibold">Warning State</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Fill-Level Gauge</h2>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Rate-to-Full</span>
+<span id="rate-to-full" class="font-data-metric-sm text-data-metric-sm text-tertiary font-semibold">+4.8% / hr</span>
+</div>
+</div>
+<!-- Center Container: Smart Bin Interactive Graphic -->
+<div class="my-space-md grid grid-cols-12 gap-space-md items-center z-10">
+<!-- Vertical Liquid Cylinder Gauge -->
+<div class="col-span-5 flex justify-center py-space-sm">
+<div class="relative w-28 h-72 rounded-2xl bg-surface-container-low p-1.5 flex flex-col justify-end shadow-inner">
+<!-- Sensor Emitter Cap at Lid -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-surface-container-highest shadow-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+<span class="font-label-caps text-label-caps text-on-surface">RADAR 24GHz</span>
+</div>
+<!-- Ultrasonic beam cone indicator -->
+<div class="absolute top-2 left-1/2 -translate-x-1/2 w-16 h-12 bg-gradient-to-b from-primary-fixed/20 to-transparent pointer-events-none rounded-t-lg"></div>
+<!-- Distance Gap (Air headspace) -->
+<div class="w-full flex-1 flex flex-col items-center justify-center border-b border-dashed border-outline-variant/60 relative">
+<div class="absolute right-[-2.25rem] text-right font-data-metric-sm text-data-metric-sm text-on-surface-variant"><span id="gauge-free-cm">16.2cm</span><br/><span class="text-[10px] text-outline font-label-caps uppercase">Free</span></div>
+<span class="material-symbols-outlined text-outline-variant text-[20px]">height</span>
+</div>
+<!-- Liquid / Solid Mass Fill Level (84%) -->
+<div id="gauge-bar" class="w-full h-[84%] rounded-xl bg-gradient-to-t from-primary via-tertiary to-error relative shadow-md transition-all duration-700 flex flex-col justify-between p-2 text-on-primary">
+<!-- Surface foam / level line -->
+<div class="w-full h-1.5 rounded-full bg-white/70 backdrop-blur-sm animate-pulse"></div>
+<!-- Core Volume metric inside gauge -->
+<div class="text-center font-data-metric-md text-data-metric-md font-semibold drop-shadow-sm"><span id="gauge-pct">84.1%</span><span id="gauge-liters" class="block font-label-caps text-label-caps opacity-90 font-normal">841 L</span></div>
+<!-- Internal Compactor Resistance Tag -->
+<div class="text-center">
+<span id="gauge-density" class="inline-block px-1 rounded bg-black/25 font-label-caps text-label-caps">Dens: 142 kg/m³</span>
+</div>
+</div>
+<!-- Gauge Scale Ticks -->
+<div class="absolute -left-6 top-4 bottom-4 flex flex-col justify-between font-data-metric-sm text-[10px] text-outline">
+<span>100%</span>
+<span>85%</span>
+<span>70%</span>
+<span>50%</span>
+<span>25%</span>
+<span>0%</span>
+</div>
+</div>
+</div>
+<!-- Telemetry Data Breakdown (Right of gauge) -->
+<div class="col-span-7 flex flex-col gap-space-sm pl-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Remaining Headspace</span>
+<div class="flex items-baseline gap-space-xs">
+<span id="card-headspace" class="font-data-metric-lg text-data-metric-lg font-bold text-on-surface">16.2</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">cm</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Bin Nominal Interior: 100.0 cm</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Calculated Waste Mass</span>
+<div class="flex items-baseline gap-space-xs">
+<span id="card-mass" class="font-data-metric-lg text-data-metric-lg font-bold text-on-surface">119.4</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">kg</span>
+</div>
+<span class="font-body-sm text-body-sm text-primary">Load Cell: Active • Tare calibrated</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-high flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-tertiary font-semibold">Predicted Overflow</span>
+<span class="material-symbols-outlined text-tertiary text-[18px]">timelapse</span>
+</div>
+<span id="card-overflow-eta" class="font-data-metric-md text-data-metric-md text-on-surface font-semibold mt-0.5">~2 hrs 45 mins</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Projected threshold breach at 22:55 UTC</span>
+</div>
+</div>
+</div>
+<!-- Capacity Thresholds Bar -->
+<div class="mt-space-xs pt-space-sm border-t border-surface-container-high flex flex-col gap-space-xs z-10">
+<div class="flex items-center justify-between font-label-caps text-label-caps uppercase text-on-surface-variant">
+<span>Threshold Levels</span>
+<span class="text-tertiary font-semibold">Warning: 70% - 85%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden flex">
+<div class="h-full bg-primary" style="width: 70%"></div>
+<div class="h-full bg-tertiary-fixed-dim" style="width: 15%"></div>
+<div class="h-full bg-error" style="width: 15%"></div>
+</div>
+<div class="flex justify-between font-body-sm text-[11px] text-on-surface-variant">
+<span>Normal (&lt;70%)</span>
+<span>Route Trigger (70-85%)</span>
+<span>Critical Overflow (&gt;85%)</span>
+</div>
+</div>
+</div>
+<!-- Right Side: Actuator, Audio & Environment Matrices (7 cols on xl) -->
+<div class="xl:col-span-7 flex flex-col gap-space-md justify-between">
+<!-- Top Grid: 3 Actuator & Sensor Modules -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card A: Tri-Color Visual Beacon -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Actuator Module</span>
+<span id="led-dot" class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+<div class="my-space-sm">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed/30 flex items-center justify-center text-tertiary mb-space-xs">
+<span class="material-symbols-outlined text-[28px]">lightbulb</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Tri-Color PWM LED</span>
+<span id="led-state" class="font-body-sm text-body-sm text-tertiary font-medium">AMBER BLINKING (1.2Hz)</span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mode: Auto</span>
+<span id="led-pill" class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-semibold">ON • Bin Full Alert</span>
+</div>
+</div>
+<!-- Card B: Acoustic Piezo Buzzer -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Audio Warning</span>
+<span id="buzzer-pill" class="font-label-caps text-label-caps px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-semibold">SILENT</span>
+</div>
+<div class="my-space-sm">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant mb-space-xs">
+<span class="material-symbols-outlined text-[28px]">campaign</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Piezo Sounder</span>
+<span id="buzzer-state" class="font-body-sm text-body-sm text-on-surface-variant">STANDBY • Armed &gt;90%</span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Curfew: 22:00-07:00</span>
+<div class="flex items-center gap-1"><button id="btn-silence" class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high font-label-caps text-label-caps text-on-surface font-semibold transition-colors">Silence</button><button id="btn-chirp" class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high font-label-caps text-label-caps text-primary font-semibold transition-colors">Test Chirp</button></div>
+</div>
+</div>
+<!-- Card C: Lid & Magnetics -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Mechanical Sensor</span>
+<span class="material-symbols-outlined text-[18px] text-primary">lock</span>
+</div>
+<div class="my-space-sm">
+<div class="w-12 h-12 rounded-xl bg-primary-container/10 flex items-center justify-center text-primary mb-space-xs">
+<span class="material-symbols-outlined text-[28px]">sensor_door</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface block">Magnetic Reed</span>
+<span id="lid-state" class="font-body-sm text-body-sm text-primary font-medium">Lid State: CLOSED</span>
+</div>
+<div class="pt-space-xs border-t border-surface-container-high flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Daily Cycles</span>
+<span id="lid-cycles" class="font-data-metric-sm text-data-metric-sm text-on-surface font-semibold">342 actuations</span>
+</div>
+</div>
+</div>
+<!-- Environment Micro-Climate Cluster & Gas Monitoring -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md grid grid-cols-2 md:grid-cols-4 gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Interior Temp</span>
+<span id="env-temp" class="font-data-metric-md text-data-metric-md font-semibold text-on-surface mt-1">23.4 °C</span>
+<span class="font-body-sm text-body-sm text-primary">Normal thermal drift</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Interior Humidity</span>
+<span id="env-humidity" class="font-data-metric-md text-data-metric-md font-semibold text-on-surface mt-1">48.2 %</span>
+<span class="font-body-sm text-body-sm text-primary">RH Nominal</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">CH4 / Odor Index</span>
+<span id="env-ch4" class="font-data-metric-md text-data-metric-md font-semibold text-on-surface mt-1">12 ppm</span>
+<span class="font-body-sm text-body-sm text-primary">Bio-hazard safety level: Safe</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Tilt &amp; Tamper</span>
+<span id="env-tilt" class="font-data-metric-md text-data-metric-md font-semibold text-on-surface mt-1">0.4° Z-Axis</span>
+<span class="font-body-sm text-body-sm text-primary">Stable • Upright anchor</span>
+</div>
+</div>
+<!-- Route Optimization & Fleet Dispatch Callout Card -->
+<div class="bg-surface-container-high rounded-xl p-space-md flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[26px]">local_shipping</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span id="route-title" class="font-headline-sm text-headline-sm text-on-surface">Route #07 Collection Recommended</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-semibold">Priority 2</span>
+</div>
+<p id="route-desc" class="font-body-sm text-body-sm text-on-surface-variant">Compactor Truck #T-14 is currently operating 4.2 km away on Grand Boulevard (ETA 18m).</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full md:w-auto">
+<button id="btn-recalibrate" class="flex-1 md:flex-initial px-space-md py-2 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-highest transition-colors font-headline-sm text-body-md text-center">Recalibrate Sensor</button>
+<button id="btn-dispatch" class="flex-1 md:flex-initial px-space-md py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container transition-colors font-headline-sm text-body-md text-center shadow-sm">Dispatch Pickup</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Real-Time Fill Timeline Interactive Graph -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant">Continuous Historical Telemetry</span>
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">12-Hour Volumetric Rate of Fill Curve</h3>
+</div>
+<!-- Time Interval Switcher -->
+<div id="range-switcher" class="flex items-center gap-1 p-1 rounded-lg bg-surface-container-low">
+<button class="px-space-sm py-1 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">1h</button>
+<button class="px-space-sm py-1 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">6h</button>
+<button class="px-space-sm py-1 rounded bg-surface-container font-body-sm text-body-sm font-semibold text-primary shadow-sm">12h</button>
+<button class="px-space-sm py-1 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">24h</button>
+<button class="px-space-sm py-1 rounded font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors">7d</button>
+</div>
+</div>
+<!-- Inline Vector Chart Visualization -->
+<div class="relative w-full h-72 pt-space-sm">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 240">
+<defs>
+<lineargradient id="fillAreaGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#825100" stop-opacity="0.32"></stop>
+<stop offset="60%" stop-color="#006948" stop-opacity="0.12"></stop>
+<stop offset="100%" stop-color="#006948" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="lineColor" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#006948"></stop>
+<stop offset="45%" stop-color="#00855d"></stop>
+<stop offset="75%" stop-color="#a36700"></stop>
+<stop offset="100%" stop-color="#825100"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Threshold Guides -->
+<!-- Critical (85% => Y=36) -->
+<line opacity="0.6" stroke="#ba1a1a" stroke-dasharray="4 4" stroke-width="1.5" x1="0" x2="1000" y1="36" y2="36"></line>
+<text class="font-label-caps text-[10px] uppercase font-semibold" fill="#ba1a1a" x="12" y="31">Critical Overflow (85%)</text>
+<!-- Warning (70% => Y=72) -->
+<line opacity="0.5" stroke="#825100" stroke-dasharray="4 4" stroke-width="1.5" x1="0" x2="1000" y1="72" y2="72"></line>
+<text class="font-label-caps text-[10px] uppercase font-semibold" fill="#825100" x="12" y="67">Route Dispatch Threshold (70%)</text>
+<!-- Baseline reference (30% => Y=168) -->
+<line opacity="0.4" stroke="#bccac0" stroke-dasharray="2 4" stroke-width="1" x1="0" x2="1000" y1="168" y2="168"></line>
+<!-- Area Fill -->
+<polygon id="chart-area" fill="url(#fillAreaGrad)" points="0,200 0,192 100,185 200,175 320,155 420,140 500,105 600,98 720,85 820,70 920,44 1000,38 1000,240 0,240"></polygon>
+<!-- Step / Polyline Curve of Fill Profile -->
+<polyline id="chart-line" fill="none" points="0,192 100,185 200,175 320,155 420,140 500,105 600,98 720,85 820,70 920,44 1000,38" stroke="url(#lineColor)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<!-- Key Hourly Event Dots -->
+<circle class="shadow-sm" cx="500" cy="105" fill="#006948" r="4"></circle>
+<circle class="shadow-sm" cx="820" cy="70" fill="#825100" r="4"></circle>
+<!-- Glow Dot at Current Value (1000, 38) representing 84.1% -->
+<circle id="chart-dot-ping" class="animate-ping" cx="1000" cy="38" fill="#825100" opacity="0.3" r="8"></circle>
+<circle id="chart-dot" cx="1000" cy="38" fill="#825100" r="5" stroke="#ffffff" stroke-width="2"></circle>
+</svg>
+<!-- Active Floating Tooltip at Endpoint -->
+<div class="absolute right-0 top-2 -translate-y-full flex flex-col items-end">
+<div class="bg-inverse-surface text-inverse-on-surface px-space-sm py-1 rounded-lg shadow-md flex items-center gap-space-xs font-data-metric-sm text-data-metric-sm">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed"></span>
+<span id="chart-tooltip-time" class="font-semibold">20:14:32</span>
+<span>•</span>
+<span id="chart-tooltip-val" class="text-tertiary-fixed font-bold">84.1% (16.2cm)</span>
+</div>
+<div class="w-2 h-2 bg-inverse-surface rotate-45 mr-3 -mt-1"></div>
+</div>
+</div>
+<!-- X-Axis Timeline Labels -->
+<div id="chart-xaxis" class="flex justify-between items-center pt-space-xs border-t border-surface-container font-data-metric-sm text-data-metric-sm text-on-surface-variant">
+<span>08:00 (18.2%)</span>
+<span class="hidden md:inline">10:00 (24.1%)</span>
+<span>12:30 [Lunch Peak] (52.0%)</span>
+<span class="hidden md:inline">15:00 (59.3%)</span>
+<span>18:00 [Evening Rush] (71.5%)</span>
+<span class="text-on-surface font-semibold">20:14 NOW (84.1%)</span>
+</div>
+</section>
+<!-- Live Event & Telemetry Diagnostic Log Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Telemetry Ingestion &amp; Diagnostic Log</h3>
+<span id="log-stream-topic" class="font-body-sm text-body-sm text-on-surface-variant">Stream: telemetry/eu-central-1/node-0492/raw</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button id="btn-filter" class="px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center gap-1 transition-colors"><span class="material-symbols-outlined text-[16px]">filter_list</span><span id="filter-label">Filter: ALL</span></button>
+<button id="btn-export" class="px-space-sm py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm flex items-center gap-1 transition-colors"><span class="material-symbols-outlined text-[16px]">file_download</span><span>Export JSON</span></button>
+</div>
+</div>
+<!-- Telemetry Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-caps text-label-caps uppercase text-on-surface-variant">
+<th class="py-space-sm px-space-md rounded-l-lg">Timestamp (UTC)</th>
+<th class="py-space-sm px-space-md">Event Type / Source</th>
+<th class="py-space-sm px-space-md">Severity</th>
+<th class="py-space-sm px-space-md">Raw Sensor Payload</th>
+<th class="py-space-sm px-space-md">Automated Action</th>
+<th class="py-space-sm px-space-md text-right rounded-r-lg">Actions</th>
+</tr>
+</thead>
+<tbody id="logs-tbody" class="divide-y divide-surface-container font-body-sm text-body-sm text-on-surface">
+<!-- Row 1: Warning -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm font-semibold">20:12:04.182</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold text-on-surface block">Fill Threshold Warning</span>
+<span class="text-[11px] text-on-surface-variant font-label-caps uppercase">Sensor: HC-SR04_Array_01</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Warning
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">
+              fill:84.0% • dist:16.2cm
+            </td>
+<td class="py-space-sm px-space-md">
+<span class="text-tertiary font-medium">Route Dispatch Alert Queued</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-primary hover:text-primary-container font-semibold font-body-sm">Acknowledge</button>
+</td>
+</tr>
+<!-- Row 2: Info -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">20:11:42.004</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold text-on-surface block">Lid Mechanical Cycle</span>
+<span class="text-[11px] text-on-surface-variant font-label-caps uppercase">Reed Switch Pin D4</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Info
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">
+              state:closed • cycle:342
+            </td>
+<td class="py-space-sm px-space-md">
+<span class="text-on-surface-variant">Logged to Telemetry Buffer</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface font-body-sm">Details</button>
+</td>
+</tr>
+<!-- Row 3: Nominal -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">20:10:00.012</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold text-on-surface block">Heartbeat &amp; Health Ping</span>
+<span class="text-[11px] text-on-surface-variant font-label-caps uppercase">LoRaWAN AS923 Gateway</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Nominal
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">
+              vbat:3.92V • rssi:-68 • ack:14ms
+            </td>
+<td class="py-space-sm px-space-md">
+<span class="text-primary font-medium">Keepalive OK</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface font-body-sm">Details</button>
+</td>
+</tr>
+<!-- Row 4: Config change -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">20:05:12.781</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold text-on-surface block">Buzzer Policy Auto-Armed</span>
+<span class="text-[11px] text-on-surface-variant font-label-caps uppercase">Actuator PWM Controller</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Info
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">
+              buzzer:standby • trigger_lvl:&gt;90%
+            </td>
+<td class="py-space-sm px-space-md">
+<span class="text-on-surface-variant">Profile Synced</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface font-body-sm">Details</button>
+</td>
+</tr>
+<!-- Row 5: Nominal environmental -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">20:00:00.005</td>
+<td class="py-space-sm px-space-md">
+<span class="font-semibold text-on-surface block">Environmental Scan (Gas/VOC)</span>
+<span class="text-[11px] text-on-surface-variant font-label-caps uppercase">BME688 Electrochemical</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> Nominal
+              </span>
+</td>
+<td class="py-space-sm px-space-md font-data-metric-sm text-data-metric-sm">
+              ch4:12ppm • t:23.4C • rh:48.2%
+            </td>
+<td class="py-space-sm px-space-md">
+<span class="text-primary font-medium">Safe Atmosphere</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="text-on-surface-variant hover:text-on-surface font-body-sm">Details</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="flex items-center justify-between pt-space-xs text-body-sm text-on-surface-variant">
+<span id="logs-summary">Showing 5 of 5 recorded packets</span>
+<div class="flex items-center gap-space-xs">
+<button id="btn-prev" class="px-space-sm py-1 rounded bg-surface-container-low hover:bg-surface-container transition-colors disabled:opacity-50">Prev</button>
+<span id="logs-page" class="px-space-xs font-data-metric-sm">Page 1 of 1</span>
+<button id="btn-next" class="px-space-sm py-1 rounded bg-surface-container-low hover:bg-surface-container transition-colors disabled:opacity-50">Next</button>
+</div>
+</div>
+</section>
+</div></main></div>
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+<div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+  <div class="bg-surface-container-lowest rounded-xl shadow-xl max-w-lg w-full p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h4 class="font-headline-sm text-headline-sm text-on-surface">Telemetry Packet Details</h4>
+      <button id="modal-close" class="p-1 rounded-lg hover:bg-surface-container text-on-surface-variant">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <pre id="modal-body" class="p-4 rounded-lg bg-surface-container-low font-data-metric-sm text-data-metric-sm text-on-surface overflow-x-auto"></pre>
+  </div>
+</div>
+<script type="module" src="./app.js"></script>
+</body></html>
