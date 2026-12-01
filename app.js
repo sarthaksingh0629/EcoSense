@@ -19,7 +19,7 @@ const DEFAULT_FIREBASE_CONFIG = {
   projectId: "smart-waste-management-s-62bd0",
   storageBucket: "smart-waste-management-s-62bd0.firebasestorage.app",
   messagingSenderId: "811375546896",
-  appId: "YOUR_APP_ID",
+  appId: "1:811375546896:web:3c4cf64f2e0e24e2b47095",
 };
 
 const firebaseConfig = window.FIREBASE_CONFIG || DEFAULT_FIREBASE_CONFIG;
