@@ -100,8 +100,8 @@ function estimateOverflowEta(fillPct, ratePctHr) {
 function normalizeBinPayload(raw) {
   const data = raw || {};
   const depthCm = Number(data.nominal_depth_cm ?? NOMINAL_DEPTH_CM);
-  const rawDist = data.distance_cm ?? data.headspace_cm ?? data.distance;
-  let fillPct = data.fill_pct ?? data.fillPercentage ?? data.fill;
+  const rawDist = data.distanceCm ?? data.distance_cm ?? data.headspace_cm ?? data.distance;
+  let fillPct = data.fillPercent ?? data.fill_pct ?? data.fillPercentage ?? data.fill;
 
   if (fillPct === undefined && rawDist !== undefined) {
     fillPct = 100.0 * (1.0 - Number(rawDist) / Math.max(1, depthCm));
@@ -119,18 +119,20 @@ function normalizeBinPayload(raw) {
       ? Number(data.mass_kg)
       : Math.round((fillPct / 100.0) * (CAPACITY_LITERS / 1000.0) * density * 10) / 10;
 
-  // LED state (ON / OFF)
+  // LED state (ON / OFF) - supports ledOn (bool) or led ("ON"/"OFF")
   let ledOn = fillPct >= 70;
-  if (data.led !== undefined) {
-    const v = String(data.led).toUpperCase();
-    ledOn = data.led === true || v === "ON" || v === "1" || v === "TRUE";
+  const rawLed = data.ledOn !== undefined ? data.ledOn : data.led;
+  if (rawLed !== undefined) {
+    const v = String(rawLed).toUpperCase();
+    ledOn = rawLed === true || v === "ON" || v === "1" || v === "TRUE";
   }
 
-  // Buzzer state (ACTIVE / SILENT), overridden if controls/muteBuzzer is true
+  // Buzzer state (ACTIVE / SILENT) - supports buzzerActive (bool) or buzzer ("ACTIVE"/"SILENT")
   let rawBuzzerActive = fillPct >= 85;
-  if (data.buzzer !== undefined) {
-    const b = String(data.buzzer).toUpperCase();
-    rawBuzzerActive = data.buzzer === true || b === "ACTIVE" || b === "ON" || b === "1";
+  const rawBuzzer = data.buzzerActive !== undefined ? data.buzzerActive : data.buzzer;
+  if (rawBuzzer !== undefined) {
+    const b = String(rawBuzzer).toUpperCase();
+    rawBuzzerActive = rawBuzzer === true || b === "ACTIVE" || b === "ON" || b === "1" || b === "TRUE";
   }
   const buzzerActive = rawBuzzerActive && !state.muteBuzzer;
 
