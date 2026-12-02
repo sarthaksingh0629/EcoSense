@@ -30,7 +30,7 @@ const CAPACITY_LITERS = 1000.0;
 const DEFAULT_DENSITY = 142.0;
 
 const state = {
-  binId: "bin_01",
+  binId: "bin01",
   binData: null,
   muteBuzzer: false,
   lastHeartbeatMs: null,
@@ -232,7 +232,18 @@ function renderNode(node) {
   $("rate-to-full").textContent = `+${node.rate_pct_hr.toFixed(1)}% / hr`;
 
   const clamped = Math.max(8, Math.min(100, node.fill_pct));
-  $("gauge-bar").style.height = `${clamped}%`;
+  const gaugeBar = $("gauge-bar");
+  gaugeBar.style.height = `${clamped}%`;
+  if (node.fill_pct >= 85) {
+    gaugeBar.className =
+      "w-full rounded-xl bg-gradient-to-t from-primary via-tertiary to-error relative shadow-md transition-all duration-700 flex flex-col justify-between p-2 text-on-primary";
+  } else if (node.fill_pct >= 70) {
+    gaugeBar.className =
+      "w-full rounded-xl bg-gradient-to-t from-primary via-tertiary to-tertiary-container relative shadow-md transition-all duration-700 flex flex-col justify-between p-2 text-on-primary";
+  } else {
+    gaugeBar.className =
+      "w-full rounded-xl bg-gradient-to-t from-primary to-primary-container relative shadow-md transition-all duration-700 flex flex-col justify-between p-2 text-on-primary";
+  }
   $("gauge-pct").textContent = `${node.fill_pct.toFixed(1)}%`;
   const liters = Math.round((node.fill_pct / 100) * CAPACITY_LITERS);
   $("gauge-liters").textContent = `${liters} L`;
@@ -511,10 +522,8 @@ function connectFirebase() {
   state.db = db;
   state.firebaseReady = true;
 
-  // Listen to /bin_01 in real time
-  const binRef = ref(db, state.binId);
-  onValue(binRef, (snapshot) => {
-    const val = snapshot.val();
+  // Listen to /bin01 in real time (with fallback to /bin_01 if /bin01 is empty)
+  const applySnapshot = (val, sourcePath) => {
     if (!val) return;
     state.binData = val;
     const node = normalizeBinPayload(val);
@@ -524,11 +533,27 @@ function connectFirebase() {
     const sev = node.fill_pct >= 85 ? "Critical" : node.fill_pct >= 70 ? "Warning" : "Nominal";
     appendLog(
       "ESP32 Telemetry Frame",
-      "HC-SR04 /bin_01",
+      `HC-SR04 /${sourcePath}`,
       sev,
       `fill:${node.fill_pct}% • dist:${node.headspace_cm}cm • led:${node.led_on ? "ON" : "OFF"}`,
       node.buzzer_active === "ACTIVE" ? "Buzzer Alarm Active" : "Synced to RTDB"
     );
+  };
+
+  onValue(ref(db, "bin01"), (snapshot) => {
+    const val = snapshot.val();
+    if (val) {
+      state.binId = "bin01";
+      applySnapshot(val, "bin01");
+    }
+  });
+
+  onValue(ref(db, "bin_01"), (snapshot) => {
+    const val = snapshot.val();
+    if (val && !state.binData) {
+      state.binId = "bin_01";
+      applySnapshot(val, "bin_01");
+    }
   });
 
   // Listen to /controls/muteBuzzer in real time
@@ -650,10 +675,10 @@ function init() {
   updateClock();
   setInterval(updateClock, 1000);
 
-  // Set zone selector to /bin_01
+  // Set zone selector to /bin01 (and /bin_01)
   const select = $("zone-select");
-  select.innerHTML = `<option value="bin_01">Zone 4B - Central Compactor 03 (/bin_01)</option>`;
-  select.value = "bin_01";
+  select.innerHTML = `<option value="bin01">Zone 4B - Central Compactor 03 (/bin01)</option><option value="bin_01">Zone 4B - Legacy Path (/bin_01)</option>`;
+  select.value = "bin01";
 
   wireEvents();
   connectFirebase();
